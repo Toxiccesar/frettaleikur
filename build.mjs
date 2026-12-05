@@ -10,10 +10,10 @@ const chunkFiles = fs
   .filter(f => f.endsWith(".bin"))
   .sort();
 const br = Buffer.concat(chunkFiles.map(f => fs.readFileSync(path.join("chunks", f))));
-const pack = JSON.parse(zlib.brotliDecompressSync(br).toString("utf8"));
+const bundle = JSON.parse(zlib.brotliDecompressSync(br).toString("utf8"));
 
 const out = {};
-for (const [c, [flag, rows]] of Object.entries(pack)) {
+for (const [c, [flag, rows]] of Object.entries(bundle.pack)) {
   out[c] = {
     flag,
     pages: rows.map(r => {
@@ -63,8 +63,8 @@ for (const [c, [flag, rows]] of Object.entries(pack)) {
 }
 
 fs.mkdirSync("dist/data", { recursive: true });
-for (const f of ["index.html", "style.css", "app.js"]) {
-  fs.copyFileSync(f, path.join("dist", f));
+for (const [name, content] of Object.entries(bundle.files)) {
+  fs.writeFileSync(path.join("dist", name), content, "utf8");
 }
 fs.writeFileSync(
   "dist/data/pages.js",
