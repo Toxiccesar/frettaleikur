@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TimeGuessr – Fréttaleikur (World Edition)</title>
+  <meta name="description" content="A nostalgic news guessing game: guess the year of real newspaper front pages from 56 countries around the world." />
+  <meta property="og:title" content="TimeGuessr – Fréttaleikur (World Edition)" />
+  <meta property="og:description" content="Guess the year of 4,477 historical newspaper front pages across 56 countries!" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2b4ea2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4ea2'/%3E%3Crect x='12' y='12' width='40' height='40' rx='5' fill='%23f5f0e1'/%3E%3Crect x='17' y='18' width='30' height='7' rx='2' fill='%23d64541'/%3E%3Crect x='17' y='29' width='14' height='17' rx='2' fill='%232b4ea2'/%3E%3Crect x='34' y='29' width='13' height='4' rx='1' fill='%236b6355'/%3E%3Crect x='34' y='36' width='13' height='4' rx='1' fill='%236b6355'/%3E%3Crect x='34' y='43' width='10' height='3' rx='1' fill='%236b6355'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body class="paper">
+  <div id="app">
+    <!-- Floating top-right retro pill nav (like TimeGuessr) -->
+    <nav class="topnav" aria-label="Main navigation">
+      <button class="navlink" id="nav-home" data-go="home">📰 <span data-i18n="navHome">Fréttaleikur</span></button>
+      <button class="navlink" data-go="archive">📚 <span data-i18n="archive">Archive</span></button>
+      <button class="navlink" data-go="stats">📊 <span data-i18n="stats">Stats</span></button>
+      <button class="retro-chip-sm" id="lang-toggle" title="Switch language">IS</button>
+    </nav>
+
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <header class="hero">
+        <div class="blob blob-green" aria-hidden="true"></div>
+        <div class="blob blob-red" aria-hidden="true"></div>
+        <div class="starburst s1" aria-hidden="true"></div>
+        <div class="starburst s2" aria-hidden="true"></div>
+        <div class="hero-kicker">TimeGuessr</div>
+        <h1 class="hero-title">Fréttaleikur</h1>
+        <p class="hero-sub" data-i18n="tagline">Guess the year of the front page</p>
+        <span class="badge-new" data-i18n="worldEdition">🌍 World Edition</span>
+      </header>
+
+      <!-- Country selector card -->
+      <div class="card picker">
+        <div class="picker-head">
+          <div>
+            <h2 data-i18n="pickCountries">Choose your countries</h2>
+            <p id="pool-info" class="muted small"></p>
+          </div>
+          <div class="picker-actions">
+            <button class="chip" id="btn-all" data-i18n="all">🌍 All</button>
+            <button class="chip" id="btn-nordic" data-i18n="nordics">❄️ Nordics</button>
+            <button class="chip" id="btn-europe" data-i18n="europe">🏰 Europe</button>
+            <button class="chip" id="btn-americas" data-i18n="americas">🌎 Americas</button>
+            <button class="chip" id="btn-asia" data-i18n="asia">🏮 Asia &amp; Oceania</button>
+            <button class="chip" id="btn-random3" data-i18n="surprise">🎲 Surprise 3</button>
+            <button class="chip chip-ghost" id="btn-none" data-i18n="clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input id="country-search" class="search" type="search" placeholder="Search countries…" data-i18n-ph="search" />
+          <div id="selected-strip" class="selected-strip"></div>
+        </div>
+
+        <div id="country-grid" class="country-grid" role="group" aria-label="Countries"></div>
+      </div>
+
+      <!-- Mode + options + launch card -->
+      <div class="card options">
+        <div class="mode-switch" role="radiogroup" aria-label="Game mode">
+          <button class="mode active" data-mode="daily" type="button">
+            <span class="mode-ico">📰</span>
+            <span>
+              <b data-i18n="daily">Daily challenge</b>
+              <small data-i18n="dailySub">Same 5 front pages today for everyone playing the same country mix</small>
+            </span>
+          </button>
+          <button class="mode" data-mode="free" type="button">
+            <span class="mode-ico">♾️</span>
+            <span>
+              <b data-i18n="free">Free play</b>
+              <small data-i18n="freeSub">Fresh 5 random front pages every round — play endlessly</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle">
+            <input type="checkbox" id="opt-cover" checked />
+            <span class="toggle-ui"></span>
+            <span data-i18n="coverMasthead">Blur printed years (auto-detects &amp; blurs dates until you guess)</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="opt-mystery" />
+            <span class="toggle-ui"></span>
+            <span data-i18n="mysteryCountry">Mystery country mode (hide country flag until after guessing)</span>
+          </label>
+        </div>
+
+        <div class="launch-row">
+          <button id="btn-play" class="btn-primary big" data-i18n="play">Play Fréttaleikur</button>
+          <button id="btn-open-archive" class="btn-secondary" data-go="archive" data-i18n="archiveBtn">📚 Past daily games</button>
+        </div>
+      </div>
+
+      <p class="credits muted small" data-i18n-html="credits">
+        Inspired by Fréttaleikur on <a href="https://www.morgunstund.net/" target="_blank" rel="noopener">morgunstund.net</a>. Built as TimeGuessr.
+        Historical front pages from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> &amp; <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>.
+      </p>
+      <p class="credits muted small" style="margin-top: 8px;">Made by GþS</p>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="screen-game" class="screen">
+      <div class="game-top">
+        <button class="chip" id="btn-quit" data-i18n="back">← Back</button>
+        <div class="game-top-center">
+          <span class="round-pill"><span id="round-num">1</span> / <span id="round-total">5</span></span>
+          <span id="game-date-badge" class="date-pill hidden"></span>
+        </div>
+        <div class="score-pill"><span data-i18n="points">Points</span> <b id="score-now">0</b></div>
+      </div>
+
+      <div class="game-layout">
+        <!-- Newspaper zoomable/pannable stage -->
+        <div class="viewer-wrap card">
+          <div id="viewer" class="viewer">
+            <div id="viewer-inner" class="viewer-inner">
+              <img id="page-img" alt="Historical newspaper front page" draggable="false" />
+              <div id="masthead-cover" class="masthead-cover"></div>
+              <div id="year-blurs" class="year-blurs"></div>
+            </div>
+            <div id="img-loading" class="img-loading">
+              <div class="spinner"></div>
+              <span data-i18n="loading">Loading front page…</span>
+            </div>
+          </div>
+          <div class="viewer-tools">
+            <button class="chip" id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+            <button class="chip" id="zoom-reset" title="Fit page" aria-label="Fit page">⤢</button>
+            <button class="chip" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button class="chip" id="btn-peek-top" title="Toggle year blur" data-i18n="toggleStrip">👁 Blur</button>
+            <span id="ocr-status" class="muted small"></span>
+            <span class="muted small viewer-hint" data-i18n="zoomHint">Scroll / pinch to zoom · drag to pan · double-click to magnify</span>
+          </div>
+        </div>
+
+        <!-- Year guesser + round result -->
+        <aside class="guess-panel card">
+          <div class="country-hint" id="country-hint-box">
+            <span id="hint-flag" class="hint-flag"></span>
+            <span id="hint-country"></span>
+          </div>
+
+          <h2 data-i18n="whatYear">What year was this?</h2>
+
+          <div id="guess-controls">
+            <div class="year-display">
+              <button class="round-btn" id="yr-minus" type="button" aria-label="Previous year">−</button>
+              <input id="year-input" type="number" inputmode="numeric" aria-label="Guessed year" />
+              <button class="round-btn" id="yr-plus" type="button" aria-label="Next year">+</button>
+            </div>
+            <input id="year-slider" type="range" aria-label="Year slider" />
+            <div class="slider-labels">
+              <span id="yr-min">1850</span>
+              <span id="yr-mid">1950</span>
+              <span id="yr-max">2026</span>
+            </div>
+            <div class="decade-Row" id="decade-chips"></div>
+            <button id="btn-guess" class="btn-primary" data-i18n="guess">Guess</button>
+          </div>
+
+          <div id="reveal" class="reveal hidden">
+            <div class="reveal-banner" id="reveal-banner">
+              <span id="reveal-emoji" class="reveal-icon"></span>
+              <div>
+                <div id="reveal-verdict" class="reveal-verdict"></div>
+                <div class="reveal-pts-line">+<b id="reveal-points">0</b> <span data-i18n="pts">pts</span></div>
+              </div>
+            </div>
+            <div class="reveal-compare">
+              <div class="reveal-box">
+                <span class="muted small" data-i18n="yourGuess">Your guess</span>
+                <b id="reveal-guess">1950</b>
+              </div>
+              <div class="reveal-arrow">→</div>
+              <div class="reveal-box">
+                <span class="muted small" data-i18n="correct">Actual year</span>
+                <b id="reveal-year" class="correct">1950</b>
+              </div>
+            </div>
+            <div id="reveal-off" class="reveal-off"></div>
+            <div class="reveal-meta">
+              <span id="reveal-paper" class="reveal-paper"></span>
+              <a id="reveal-source" class="source" target="_blank" rel="noopener"></a>
+            </div>
+            <button id="btn-next" class="btn-primary" data-i18n="next">Next round →</button>
+          </div>
+
+          <details class="howto">
+            <summary data-i18n="howTo">How scoring works</summary>
+            <ol>
+              <li data-i18n="how1">Inspect headlines, typography, photos, prices, and borders</li>
+              <li data-i18n="how2">Dial in the year with the slider, +/- buttons, or keyboard arrows</li>
+              <li data-i18n="how3">Exact year = 1000 pts · within 5 yrs = −40/yr · 6–15 yrs = −80/yr · &gt;15 yrs = 0 pts</li>
+            </ol>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- END / RESULTS SCREEN -->
+    <section id="screen-end" class="screen">
+      <div class="card end-card">
+        <div class="end-emoji" id="end-emoji">💪</div>
+        <h1 class="end-title" data-i18n="gameOver">Game complete!</h1>
+        <div class="total-box">
+          <span class="total-label" data-i18n="totalScore">Total score</span>
+          <div class="total"><b id="end-total">0</b><span> / 5000</span></div>
+        </div>
+
+        <div id="end-breakdown" class="breakdown"></div>
+
+        <div class="share-section">
+          <h3 data-i18n="share">Shareable result</h3>
+          <p class="muted small" data-i18n="shareSub">Send your score to friends and family.</p>
+          <pre id="share-text" class="share-text"></pre>
+        </div>
+
+        <div class="end-actions">
+          <button class="btn-secondary" id="btn-copy" data-i18n="copy">📋 Copy result</button>
+          <button class="btn-primary" id="btn-again" data-i18n="playAgain">Play again (new pages)</button>
+          <div class="end-sub-actions">
+            <button class="chip" data-go="archive" data-i18n="archiveBtn">📚 Past daily games</button>
+            <button class="chip" id="btn-home" data-i18n="changeCountries">🌍 Change countries</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE (ELDRI LEIKIR) SCREEN -->
+    <section id="screen-archive" class="screen">
+      <div class="card end-card archive-card">
+        <h1 class="end-title" data-i18n="archiveTitle">Past daily games</h1>
+        <p class="muted small" id="archive-sub"></p>
+        <div id="archive-list" class="archive-grid"></div>
+        <div style="margin-top:18px">
+          <button class="chip" data-go="home" data-i18n="back">← Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS SCREEN -->
+    <section id="screen-stats" class="screen">
+      <div class="card end-card">
+        <h1 class="end-title" data-i18n="stats">Statistics</h1>
+        <div id="stats-body"></div>
+        <div style="margin-top:16px">
+          <button class="chip" data-go="home" data-i18n="back">← Back</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="data/pages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

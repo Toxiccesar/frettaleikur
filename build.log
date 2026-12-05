@@ -1,0 +1,21 @@
+Found 57 country categories
+Algeria                           5
+  retry 0 HTTP Error 429: Too Many Requests waiting 48
+Argentina                        45
+Australia                       185
+Austria                           3
+  retry 0 HTTP Error 429: Too Many Requests waiting 46
+Bangladesh                        1
+Belarus                           0
+Brazil                            2
+Bulgaria                         47
+  retry 0 HTTP Error 429: Too Many Requests waiting 46
+Canada                           13
+Chile                            78
+  retry 0 HTTP Error 429: Too Many Requests waiting 47
+China                            24
+Colombia                          7
+Cuba                              2
+Estonia                          14
+Finland                           3
+  retry 0 HTTP Error 429: Too Many Requests waiting 50

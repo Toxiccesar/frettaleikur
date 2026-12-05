@@ -1,0 +1,65 @@
+Building dataset across 62 countries...
+[ 1/62] 🇮🇸 Iceland                ->   66 pages
+[ 2/62] 🇩🇰 Denmark                ->    9 pages
+[ 3/62] 🇳🇴 Norway                 ->   37 pages
+[ 4/62] 🇸🇪 Sweden                 ->   47 pages
+[ 5/62] 🇫🇮 Finland                ->   11 pages
+[ 6/62] 🇬🇧 United Kingdom         ->   36 pages
+[ 7/62] 🇮🇪 Ireland                ->    9 pages
+[ 8/62] 🇺🇸 United States          ->  182 pages
+[ 9/62] 🇨🇦 Canada                 ->  144 pages
+[10/62] 🇦🇺 Australia              ->  177 pages
+[11/62] 🇳🇿 New Zealand            ->   15 pages
+[12/62] 🇩🇪 Germany                ->   68 pages
+[13/62] 🇦🇹 Austria                ->   16 pages
+[14/62] 🇨🇭 Switzerland            ->   10 pages
+[15/62] 🇳🇱 Netherlands            ->  169 pages
+[16/62] 🇧🇪 Belgium                ->   27 pages
+[17/62] 🇱🇺 Luxembourg             ->   41 pages
+[18/62] 🇫🇷 France                 ->  121 pages
+[19/62] 🇪🇸 Spain                  ->   53 pages
+[20/62] 🇵🇹 Portugal               ->   80 pages
+[21/62] 🇮🇹 Italy                  ->  128 pages
+[22/62] 🇬🇷 Greece                 ->   71 pages
+[23/62] 🇵🇱 Poland                 ->  106 pages
+[24/62] 🇨🇿 Czechia                ->   66 pages
+[25/62] 🇭🇺 Hungary                ->   61 pages
+[26/62] 🇷🇴 Romania                ->  197 pages
+[27/62] 🇧🇬 Bulgaria               ->   64 pages
+[28/62] 🇷🇸 Serbia                 ->   47 pages
+[29/62] 🇭🇷 Croatia                ->   22 pages
+[30/62] 🇸🇮 Slovenia               ->    3 pages
+[31/62] 🇪🇪 Estonia                ->   27 pages
+[32/62] 🇱🇻 Latvia                 ->    2 pages
+[33/62] 🇱🇹 Lithuania              ->   24 pages
+[34/62] 🇺🇦 Ukraine                ->  132 pages
+[35/62] 🇷🇺 Russia                 ->   80 pages
+[36/62] 🇹🇷 Turkey                 ->  161 pages
+[37/62] 🇮🇱 Israel                 ->    1 pages
+[38/62] 🇪🇬 Egypt                  ->   80 pages
+[39/62] 🇲🇦 Morocco                ->   13 pages
+[40/62] 🇩🇿 Algeria                ->   75 pages
+[41/62] 🇿🇦 South Africa           ->   13 pages
+[42/62] 🇮🇷 Iran                   ->   80 pages
+[43/62] 🇮🇳 India                  ->  102 pages
+[44/62] 🇱🇰 Sri Lanka              ->    0 pages
+[45/62] 🇨🇳 China                  ->  179 pages
+[46/62] 🇹🇼 Taiwan                 ->  188 pages
+[47/62] 🇭🇰 Hong Kong              ->    4 pages
+[48/62] 🇯🇵 Japan                  ->   42 pages
+[49/62] 🇰🇷 South Korea            ->  149 pages
+[50/62] 🇵🇭 Philippines            ->    2 pages
+[51/62] 🇮🇩 Indonesia              ->  119 pages
+[52/62] 🇸🇬 Singapore              ->  111 pages
+[53/62] 🇻🇳 Vietnam                ->  158 pages
+[54/62] 🇲🇽 Mexico                 ->  163 pages
+[55/62] 🇨🇺 Cuba                   ->   27 pages
+[56/62] 🇨🇴 Colombia               ->    8 pages
+[57/62] 🇻🇪 Venezuela              ->   83 pages
+[58/62] 🇵🇪 Peru                   ->    7 pages
+[59/62] 🇧🇷 Brazil                 ->  109 pages
+[60/62] 🇨🇱 Chile                  ->   80 pages
+[61/62] 🇦🇷 Argentina              ->  195 pages
+[62/62] 🇺🇾 Uruguay                ->   12 pages
+
+Wrote C:\Users\Sig\.gemini\antigravity\scratch\frettaleikur\data\pages.js with 4497 pages across 56 countries!
